@@ -485,3 +485,40 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .wall__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .wall__list li { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; background: color-mix(in srgb, var(--sun-3) 16%, transparent); border: 1px solid color-mix(in srgb, var(--sun-3) 35%, transparent); animation: pop .5s var(--spring) both; }
 .wall__empty { margin: 0; color: var(--muted); }
+
+/* ---------- Menú de idiomas ---------- */
+.lang { position: relative; }
+.lang__btn { width: auto; padding: 0 11px; display: inline-flex; gap: 6px; letter-spacing: .03em; }
+.lang__btn svg { width: 17px; height: 17px; }
+.lang__menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 190px; padding: 6px;
+  display: grid; gap: 2px; border-radius: 18px; background: var(--surface-solid); border: 1px solid var(--border);
+  box-shadow: 0 18px 50px -12px rgba(0, 0, 0, .45); transform-origin: top right; animation: lang-in .22s var(--ease) both;
+}
+.lang__menu[hidden] { display: none; }
+.lang__menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 11px 12px;
+  border: 0; border-radius: 12px; background: none; color: var(--text); font: 600 15px/1.1 var(--font-body); text-align: left; cursor: pointer;
+}
+.lang__menu button small { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+.lang__menu button:hover, .lang__menu button:focus-visible { background: var(--surface-2); outline: none; }
+.lang__menu button[aria-checked="true"] { background: color-mix(in srgb, var(--sun-3) 18%, transparent); }
+.lang__menu button[aria-checked="true"] small { color: var(--text); }
+@keyframes lang-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+@media (max-width: 480px) { .lang__btn { padding: 0 9px; } .lang__btn svg { display: none; } }
+
+/* ---------- Japonés: fuente con kanji/kana y sin espaciado negativo ---------- */
+:lang(ja) {
+  --font-display: "Bricolage Grotesque", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-break: strict; word-break: auto-phrase;
+}
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) h4 { letter-spacing: 0; line-height: 1.3; }
+
+/* Textos del menú más largos en FR/DE/IT/PT: nunca partirlos; menú hamburguesa hasta 1080px */
+.nav__links a, .nav__cta { white-space: nowrap; }
+@media (max-width: 1080px) {
+  .nav__links { display: none; }
+  .nav__burger { display: inline-flex; }
+  .nav__tools { margin-left: auto; }
+}

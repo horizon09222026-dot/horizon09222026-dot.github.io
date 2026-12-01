@@ -22,21 +22,19 @@ add(path.join(DESK, 'Juego', 'store', 'icon-512.png'), 'gloopy/icon.webp', 256, 
 add(path.join(DESK, 'MundoChispa', 'marca', 'icono-512.png'), 'mundo-chispa/icon.webp', 256, 0.9);
 add(path.join(GL, 'play-icono-512x512.png'), 'glucodiario/icon.webp', 256, 0.9);
 
-add(path.join(MC, 'es', 'play-es-destacada-1024x500.png'), 'mundo-chispa/feature-es.webp', 1024);
-add(path.join(MC, 'en', 'play-en-destacada-1024x500.png'), 'mundo-chispa/feature-en.webp', 1024);
-add(path.join(GL, 'es', 'play-es-destacada-1024x500.png'), 'glucodiario/feature-es.webp', 1024);
-add(path.join(GB, 'es', 'play-es-destacada-1024x500.png'), 'gloopy/feature-es.webp', 1024);
-
-const shots = (base, lang, names, slug) => names.forEach((n, i) =>
-  add(path.join(base, lang, 'telefono', `play-${lang}-${i + 1}-${n}-tel.png`), `${slug}/${lang}-${i + 1}.webp`, 540));
-const MC_N = ['inicio', 'colores', 'formas', 'numeros', 'letras', 'logica', 'padres'];
-shots(MC, 'es', MC_N, 'mundo-chispa');
-shots(MC, 'en', MC_N, 'mundo-chispa');
-shots(GL, 'es', ['hoy', 'tendencias', 'medicamentos', 'signos', 'diario', 'reporte', 'citas'], 'glucodiario');
-// Gloopy: nombres según capturar.js (se toman los que existan, en orden)
-if (fs.existsSync(path.join(GB, 'es', 'telefono'))) {
-  fs.readdirSync(path.join(GB, 'es', 'telefono')).filter(f => f.endsWith('.png')).sort()
-    .forEach((f, i) => add(path.join(GB, 'es', 'telefono', f), `gloopy/es-${i + 1}.webp`, 540));
+// Idiomas de cada app (deben coincidir con "langs" y "shots" de data/apps.json)
+const APPS = [
+  [GB, 'gloopy', ['es', 'en', 'pt', 'fr', 'de', 'it', 'ja']],
+  [MC, 'mundo-chispa', ['es', 'en', 'pt', 'fr', 'de', 'it']],
+  [GL, 'glucodiario', ['es']]
+];
+// Banner y capturas de teléfono (se toman los PNG que existan, en orden de nombre: play-<idioma>-1-…, -2-…)
+for (const [base, slug, langs] of APPS) for (const lang of langs) {
+  add(path.join(base, lang, `play-${lang}-destacada-1024x500.png`), `${slug}/feature-${lang}.webp`, 1024);
+  const dir = path.join(base, lang, 'telefono');
+  if (!fs.existsSync(dir)) { console.warn('falta', dir); continue; }
+  fs.readdirSync(dir).filter(f => f.endsWith('.png')).sort()
+    .forEach((f, i) => add(path.join(dir, f), `${slug}/${lang}-${i + 1}.webp`, 540));
 }
 
 async function main() {

@@ -1,5 +1,5 @@
 {
-  "_comentario": "Catálogo de apps. Para agregar una app nueva: copia un bloque, cambia los textos y pon sus imágenes en assets/img/apps/<id>/. status: 'live' muestra el botón de Google Play; 'soon' muestra 'Próximamente'.",
+  "_comentario": "Catálogo de apps. Para agregar una app nueva: copia un bloque, cambia los textos y pon sus imágenes en assets/img/apps/<id>/. status: 'live' muestra el botón de Google Play; 'soon' muestra 'Próximamente'. langs: idiomas reales de la app. shots: idiomas que tienen capturas (y banner feature-<idioma>.webp); si falta el del visitante se usan las de inglés y si no, las de español. Textos: si falta un idioma en i18n se usa inglés.",
   "apps": [
     {
       "id": "gloopy",
@@ -9,10 +9,10 @@
       "accent": "#8B5CF6",
       "accent2": "#FF6FA8",
       "icon": "assets/img/apps/gloopy/icon.webp",
-      "shots": { "es": 7 },
+      "shots": { "es": 7, "en": 7, "pt": 7, "fr": 7, "de": 7, "it": 7, "ja": 7 },
       "playId": "com.gloopy.blocks",
       "privacy": "https://horizon09222026-dot.github.io/gloopy-blocks-legal/privacy.html",
-      "langs": 7,
+      "langs": ["es", "en", "pt", "fr", "de", "it", "ja"],
       "i18n": {
         "es": {
           "kicker": "Juego · Puzzle de bloques",
@@ -29,6 +29,46 @@
           "features": ["Daily Challenge: the same board for everyone", "Duels with friends through a link", "Adventure mode with hundreds of levels plus endless Classic", "140+ outfits for Gloopy", "Play offline, no sign-up"],
           "chips": ["13+", "Offline", "7 languages"],
           "price": "Free · fair ads"
+        },
+        "pt": {
+          "kicker": "Jogo · Quebra-cabeça de blocos",
+          "tagline": "Supere seu recorde, desafie seus amigos e não quebre sua sequência.",
+          "desc": "Coloque blocos, complete linhas e colunas e encadeie combos explosivos. Um desafio rápido para treinar a mente em 3 minutos por dia.",
+          "features": ["Desafio do dia: o mesmo tabuleiro para todos", "Duelos com amigos por link", "Modo Aventura com centenas de níveis e modo Clássico infinito", "Mais de 140 roupas para o Gloopy", "Jogue offline e sem cadastro"],
+          "chips": ["13+", "Offline", "7 idiomas"],
+          "price": "Grátis · anúncios justos"
+        },
+        "fr": {
+          "kicker": "Jeu · Puzzle de blocs",
+          "tagline": "Battez votre record, défiez vos amis et gardez votre série.",
+          "desc": "Placez des blocs, complétez lignes et colonnes et enchaînez des combos explosifs. Un défi rapide pour entraîner votre cerveau en 3 minutes par jour.",
+          "features": ["Défi du jour : la même grille pour tout le monde", "Duels entre amis par lien", "Mode Aventure avec des centaines de niveaux et mode Classique infini", "Plus de 140 tenues pour Gloopy", "Jouez hors ligne, sans inscription"],
+          "chips": ["13+", "Hors ligne", "7 langues"],
+          "price": "Gratuit · pubs équitables"
+        },
+        "de": {
+          "kicker": "Spiel · Block-Puzzle",
+          "tagline": "Knack deinen Rekord, fordere Freunde heraus und halte deine Serie am Leben.",
+          "desc": "Setze Blöcke, räume Reihen und Spalten ab und löse explosive Kombos aus. Ein schnelles Gehirntraining in 3 Minuten am Tag.",
+          "features": ["Tägliche Herausforderung: dasselbe Brett für alle", "Duelle mit Freunden per Link", "Abenteuermodus mit Hunderten Levels und endloser Klassik-Modus", "Über 140 Outfits für Gloopy", "Offline spielen, ohne Anmeldung"],
+          "chips": ["13+", "Offline", "7 Sprachen"],
+          "price": "Kostenlos · faire Werbung"
+        },
+        "it": {
+          "kicker": "Gioco · Puzzle a blocchi",
+          "tagline": "Batti il tuo record, sfida gli amici e non spezzare la serie.",
+          "desc": "Posiziona i blocchi, completa righe e colonne e concatena combo esplosive. Una sfida veloce per allenare la mente in 3 minuti al giorno.",
+          "features": ["Sfida del giorno: la stessa griglia per tutti", "Duelli con gli amici tramite link", "Modalità Avventura con centinaia di livelli e Classica infinita", "Oltre 140 vestiti per Gloopy", "Gioca offline e senza registrazione"],
+          "chips": ["13+", "Offline", "7 lingue"],
+          "price": "Gratis · pubblicità corretta"
+        },
+        "ja": {
+          "kicker": "ゲーム · ブロックパズル",
+          "tagline": "自己ベストを更新して、友だちに挑戦して、連続記録をキープしよう。",
+          "desc": "ブロックを置いて、縦や横の列をそろえて消し、連鎖コンボを決めよう。1日3分の頭の体操にぴったりです。",
+          "features": ["デイリーチャレンジ：みんな同じ盤面で勝負", "リンクで友だちと対戦", "数百ステージのアドベンチャーと、終わりのないクラシック", "Gloopy の衣装は140種類以上", "オフライン・登録不要で遊べる"],
+          "chips": ["13+", "オフライン", "7言語"],
+          "price": "無料 · 控えめな広告"
         }
       }
     },
@@ -40,10 +80,10 @@
       "accent": "#FF5FA2",
       "accent2": "#FFC93C",
       "icon": "assets/img/apps/mundo-chispa/icon.webp",
-      "shots": { "es": 7, "en": 7 },
+      "shots": { "es": 7, "en": 7, "pt": 7, "fr": 7, "de": 7, "it": 7 },
       "playId": "com.horizondevelopment.mundochispa",
       "privacy": "mundo-chispa/privacidad/",
-      "langs": 6,
+      "langs": ["es", "en", "pt", "fr", "de", "it"],
       "i18n": {
         "es": {
           "kicker": "Educación · 2 a 6 años",
@@ -60,6 +100,46 @@
           "features": ["5 games with 50 levels each", "Voice-guided, perfect for pre-readers", "Stickers, medals and a final certificate", "Parents' area with progress stats", "Screen-time limits"],
           "chips": ["Ages 2–6", "Voice-guided", "6 languages"],
           "price": "Free to try"
+        },
+        "pt": {
+          "kicker": "Educação · 2 a 6 anos",
+          "tagline": "Cores, formas, números, letras e lógica. Aprender brincando!",
+          "desc": "Chispi, uma estrelinha muito alegre, acompanha os pequenos em 250 níveis. Cada instrução é falada em voz alta: não é preciso saber ler.",
+          "features": ["5 jogos com 50 níveis cada", "Com voz: ideal para quem ainda não lê", "Adesivos, medalhas e certificado final", "Área dos pais com estatísticas", "Limite de tempo de tela"],
+          "chips": ["2–6 anos", "Com voz", "6 idiomas"],
+          "price": "Grátis para experimentar"
+        },
+        "fr": {
+          "kicker": "Éducation · 2 à 6 ans",
+          "tagline": "Couleurs, formes, chiffres, lettres et logique. Apprendre en jouant !",
+          "desc": "Chispi, une petite étoile pleine de joie, accompagne les tout-petits à travers 250 niveaux. Chaque consigne est lue à voix haute : pas besoin de savoir lire.",
+          "features": ["5 jeux de 50 niveaux chacun", "Guidé à la voix : idéal avant de savoir lire", "Autocollants, médailles et diplôme final", "Espace parents avec statistiques", "Limite de temps d’écran"],
+          "chips": ["2–6 ans", "Guidé à la voix", "6 langues"],
+          "price": "Gratuit à l’essai"
+        },
+        "de": {
+          "kicker": "Bildung · 2 bis 6 Jahre",
+          "tagline": "Farben, Formen, Zahlen, Buchstaben und Logik. Spielend lernen!",
+          "desc": "Chispi, ein fröhliches Sternchen, begleitet die Kleinsten durch 250 Level. Jede Anweisung wird vorgelesen – Lesen ist nicht nötig.",
+          "features": ["5 Spiele mit je 50 Levels", "Mit Sprachausgabe: ideal für Kinder, die noch nicht lesen", "Sticker, Medaillen und eine Abschlussurkunde", "Elternbereich mit Statistiken", "Bildschirmzeit-Limit"],
+          "chips": ["2–6 Jahre", "Mit Sprachausgabe", "6 Sprachen"],
+          "price": "Kostenlos testen"
+        },
+        "it": {
+          "kicker": "Educazione · Da 2 a 6 anni",
+          "tagline": "Colori, forme, numeri, lettere e logica. Imparare giocando!",
+          "desc": "Chispi, una stellina allegrissima, accompagna i più piccoli in 250 livelli. Ogni istruzione viene letta ad alta voce: non serve saper leggere.",
+          "features": ["5 giochi da 50 livelli ciascuno", "Con voce: ideale per chi non sa ancora leggere", "Adesivi, medaglie e attestato finale", "Area genitori con statistiche", "Limite al tempo davanti allo schermo"],
+          "chips": ["2–6 anni", "Con voce", "6 lingue"],
+          "price": "Gratis da provare"
+        },
+        "ja": {
+          "kicker": "教育 · 2〜6歳",
+          "tagline": "色、かたち、数、文字、論理。遊びながら学ぼう！",
+          "desc": "明るい小さな星のチスピが、250のレベルで子どもたちに寄り添います。指示はすべて音声で読み上げるので、字が読めなくても大丈夫。",
+          "features": ["5つのゲーム、各50レベル", "音声ガイド付きで、字を読む前の子どもにもぴったり", "シール、メダル、修了証", "統計が見られる保護者エリア", "画面時間の制限"],
+          "chips": ["2〜6歳", "音声ガイド", "6言語"],
+          "price": "無料でお試し"
         }
       }
     },
@@ -74,7 +154,7 @@
       "shots": { "es": 7 },
       "playId": "com.glucodiario.personal",
       "privacy": "",
-      "langs": 1,
+      "langs": ["es"],
       "i18n": {
         "es": {
           "kicker": "Salud · Para ti y tu familia",
@@ -92,7 +172,52 @@
           "features": ["Your day at a glance, with trends", "Medication reminders and stock", "Blood pressure and oxygen saturation", "Reports to take to the doctor", "Your data stays on your phone, optional PIN"],
           "chips": ["Up to 2 patients", "No accounts", "14-day trial"],
           "price": "14-day free trial",
-          "note": "GlucoDiario is a logging tool: it gives no medical advice and does not replace your health professional. Currently available in Spanish."
+          "note": "GlucoDiario is a logging tool: it gives no medical advice and does not replace your health professional."
+        },
+        "pt": {
+          "kicker": "Saúde · Para você e sua família",
+          "tagline": "Glicose, pressão e medicamentos em um só lugar.",
+          "desc": "Acompanhe a saúde de uma pessoa ou de um familiar: glicose e refeições, medicamentos com lembretes, pressão, oxigenação, consultas e relatórios prontos para mostrar ao médico.",
+          "features": ["Seu dia num relance, com tendências", "Lembretes e estoque de medicamentos", "Pressão arterial e saturação de oxigênio", "Relatórios para levar ao médico", "Seus dados ficam no seu celular, com PIN opcional"],
+          "chips": ["Até 2 pacientes", "Sem contas", "Teste de 14 dias"],
+          "price": "Teste grátis de 14 dias",
+          "note": "O GlucoDiario é uma ferramenta de registro: não dá orientações médicas nem substitui seu profissional de saúde."
+        },
+        "fr": {
+          "kicker": "Santé · Pour vous et votre famille",
+          "tagline": "Glycémie, tension et médicaments au même endroit.",
+          "desc": "Suivez la santé d’une personne ou d’un proche : glycémie et repas, médicaments avec rappels, tension, oxygénation, rendez-vous et rapports prêts à montrer en consultation.",
+          "features": ["Votre journée en un coup d’œil, avec tendances", "Rappels et stock de médicaments", "Tension artérielle et saturation en oxygène", "Rapports à apporter au médecin", "Vos données restent sur votre téléphone, avec code PIN en option"],
+          "chips": ["Jusqu’à 2 patients", "Sans compte", "Essai de 14 jours"],
+          "price": "Essai gratuit de 14 jours",
+          "note": "GlucoDiario est un outil de suivi : il ne donne aucun conseil médical et ne remplace pas votre professionnel de santé."
+        },
+        "de": {
+          "kicker": "Gesundheit · Für dich und deine Familie",
+          "tagline": "Blutzucker, Blutdruck und Medikamente an einem Ort.",
+          "desc": "Behalte die Gesundheit einer Person oder eines Angehörigen im Blick: Blutzucker und Mahlzeiten, Medikamente mit Erinnerungen, Blutdruck, Sauerstoffsättigung, Termine und Berichte für den Arztbesuch.",
+          "features": ["Dein Tag auf einen Blick, mit Trends", "Medikamenten-Erinnerungen und Vorrat", "Blutdruck und Sauerstoffsättigung", "Berichte für den Arztbesuch", "Deine Daten bleiben auf deinem Handy, mit optionaler PIN"],
+          "chips": ["Bis zu 2 Personen", "Kein Konto", "14 Tage testen"],
+          "price": "14 Tage kostenlos testen",
+          "note": "GlucoDiario ist ein Werkzeug zum Aufzeichnen: Es gibt keine medizinischen Empfehlungen und ersetzt keine ärztliche Beratung."
+        },
+        "it": {
+          "kicker": "Salute · Per te e la tua famiglia",
+          "tagline": "Glicemia, pressione e farmaci in un unico posto.",
+          "desc": "Tieni sotto controllo la salute di una persona o di un familiare: glicemia e pasti, farmaci con promemoria, pressione, ossigenazione, appuntamenti e report pronti da mostrare al medico.",
+          "features": ["La tua giornata a colpo d’occhio, con andamenti", "Promemoria e scorte dei farmaci", "Pressione arteriosa e saturazione dell’ossigeno", "Report da portare al medico", "I tuoi dati restano sul telefono, con PIN facoltativo"],
+          "chips": ["Fino a 2 pazienti", "Nessun account", "Prova di 14 giorni"],
+          "price": "Prova gratuita di 14 giorni",
+          "note": "GlucoDiario è uno strumento di registrazione: non fornisce indicazioni mediche e non sostituisce il tuo professionista sanitario."
+        },
+        "ja": {
+          "kicker": "健康 · あなたと家族のために",
+          "tagline": "血糖値、血圧、お薬をひとつの場所で。",
+          "desc": "ご本人やご家族の健康を記録できます。血糖値と食事、リマインダー付きのお薬、血圧、酸素飽和度、通院予定、そして診察で見せられるレポート。",
+          "features": ["今日の様子とトレンドがひと目でわかる", "お薬のリマインダーと残量管理", "血圧と酸素飽和度", "医師に見せられるレポート", "データはスマホの中だけに保存、PIN ロックも可能"],
+          "chips": ["患者2人まで", "アカウント不要", "14日間のお試し"],
+          "price": "14日間無料でお試し",
+          "note": "GlucoDiario は記録のためのツールです。医学的な助言は行わず、医療従事者の代わりにはなりません。"
         }
       }
     }
