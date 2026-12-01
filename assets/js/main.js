@@ -1,4 +1,4 @@
-import { STRINGS } from './i18n.js?v=3';
+import { STRINGS, LANGS } from './i18n.js?v=4';
 import { CONFIG } from './config.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -15,15 +15,18 @@ let lang = pickLang();
 let apps = [];
 const fromId = params.get('from');
 
+// Idioma: ?lang= (lo mandan las apps), luego el elegido antes, luego el del teléfono; si no hay, inglés.
+function norm(v) { return String(v || '').toLowerCase().slice(0, 2); }
 function pickLang() {
-  const q = params.get('lang');
-  if (q && STRINGS[q]) return q;
+  const q = norm(params.get('lang'));
+  if (STRINGS[q]) return q;
   const saved = store.get('hd-lang');
   if (saved && STRINGS[saved]) return saved;
-  return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  for (const l of navigator.languages || [navigator.language]) if (STRINGS[norm(l)]) return norm(l);
+  return 'en';
 }
 const t = (key, ...a) => {
-  const v = STRINGS[lang][key] ?? STRINGS.es[key] ?? key;
+  const v = STRINGS[lang][key] ?? STRINGS.en[key] ?? STRINGS.es[key] ?? key;
   return typeof v === 'function' ? v(...a) : v;
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,19 +36,31 @@ function applyI18n() {
   document.documentElement.lang = lang;
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-  $('#langLabel').textContent = lang === 'es' ? 'EN' : 'ES';
-  $('#langBtn').setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
+  $('#langLabel').textContent = lang.toUpperCase();
+  $('#langBtn').setAttribute('aria-label', `${t('lang.menu')}: ${LANGS.find(l => l.code === lang).name}`);
+  $$('#langMenu [data-lang]').forEach(b => b.setAttribute('aria-checked', b.dataset.lang === lang));
+  if (lang === 'ja' && !$('#font-ja')) {
+    // Fuente japonesa de respaldo: solo se descarga si alguien ve la página en japonés
+    document.head.insertAdjacentHTML('beforeend', '<link id="font-ja" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&display=swap">');
+  }
   setupPatreon();
   renderFrom();
 }
 
 /* ---------------- Apps ---------------- */
-const appText = a => a.i18n[lang] || a.i18n.es;
+const appText = a => a.i18n[lang] || a.i18n.en || a.i18n.es;
+// Capturas y banner en el idioma del visitante; si la app no lo tiene, en inglés y si no, en español
+const imgLang = a => a.shots[lang] ? lang : a.shots.en ? 'en' : 'es';
 const shotsFor = a => {
-  const l = a.shots[lang] ? lang : 'es';
+  const l = imgLang(a);
   return Array.from({ length: a.shots[l] || 0 }, (_, i) => `assets/img/apps/${a.id}/${l}-${i + 1}.webp`);
 };
-const featureFor = a => `assets/img/apps/${a.id}/feature-${lang === 'en' && a.id === 'mundo-chispa' ? 'en' : 'es'}.webp`;
+const featureFor = a => `assets/img/apps/${a.id}/feature-${imgLang(a)}.webp`;
+const langNames = codes => {
+  let dn; try { dn = new Intl.DisplayNames([lang], { type: 'language' }); } catch {}
+  const names = codes.map(c => dn?.of(c) || LANGS.find(l => l.code === c)?.name || c);
+  try { return new Intl.ListFormat([lang], { type: 'conjunction' }).format(names); } catch { return names.join(', '); }
+};
 const playIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#FFCE00" d="M16.7 15.3 13.4 12l3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#FF3A44" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00F076" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg>`;
 
 function orderedApps() {
@@ -92,9 +107,10 @@ function renderApps() {
           <button class="btn btn--ghost" type="button" data-share-app="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>${t('app.share')}</button>
         </div>
         <div class="spot__meta">
-          <span>💰 ${esc(x.price)}</span><span>🌐 ${t('app.langs', a.langs)}</span>
+          <span>💰 ${esc(x.price)}</span><span>🌐 ${t('app.langs', a.langs.length)}</span>
           ${a.privacy ? `<a href="${a.privacy}">🔒 ${t('app.privacy')}</a>` : ''}
         </div>
+        ${a.langs.length > 1 && !a.langs.includes(lang) ? `<p class="spot__note">🌐 ${esc(t('app.availIn', langNames(a.langs)))}</p>` : ''}
         ${x.note ? `<p class="spot__note">ℹ️ ${esc(x.note)}</p>` : ''}
       </div>
       <div class="spot__media reveal" style="--d:.12s">
@@ -240,8 +256,26 @@ $('#themeBtn').addEventListener('click', e => {
       { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' });
   });
 });
-$('#langBtn').addEventListener('click', () => {
-  lang = lang === 'es' ? 'en' : 'es';
+// Menú de idiomas
+const langBtn = $('#langBtn'), langMenu = $('#langMenu');
+langMenu.innerHTML = LANGS.map(l => `<button type="button" role="menuitemradio" data-lang="${l.code}" lang="${l.code}"><span>${l.name}</span><small>${l.code.toUpperCase()}</small></button>`).join('');
+const setLangMenu = open => {
+  langMenu.hidden = !open; langBtn.setAttribute('aria-expanded', open);
+  if (open) (langMenu.querySelector('[aria-checked="true"]') || langMenu.firstElementChild).focus();
+};
+langBtn.addEventListener('click', e => { e.stopPropagation(); setLangMenu(langMenu.hidden); });
+document.addEventListener('click', e => { if (!langMenu.hidden && !langMenu.contains(e.target)) setLangMenu(false); });
+langMenu.addEventListener('keydown', e => {
+  const items = $$('[data-lang]', langMenu), i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+  if (e.key === 'Escape') { setLangMenu(false); langBtn.focus(); }
+  if (e.key === 'Tab') setLangMenu(false);
+});
+langMenu.addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  setLangMenu(false);
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
   store.set('hd-lang', lang);
   const run = () => { applyI18n(); renderApps(); $$('.reveal').forEach(el => el.classList.add('is-in')); };
   if (document.startViewTransition && !reduced) document.startViewTransition(run); else run();
