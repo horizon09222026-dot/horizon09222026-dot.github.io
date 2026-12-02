@@ -1,4 +1,4 @@
-import { STRINGS, LANGS } from './i18n.js?v=4';
+import { STRINGS, LANGS } from './i18n.js?v=5';
 import { CONFIG } from './config.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
