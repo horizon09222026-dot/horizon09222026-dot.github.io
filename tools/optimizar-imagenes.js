@@ -30,7 +30,8 @@ const APPS = [
 ];
 // Banner y capturas de teléfono (se toman los PNG que existan, en orden de nombre: play-<idioma>-1-…, -2-…)
 for (const [base, slug, langs] of APPS) for (const lang of langs) {
-  add(path.join(base, lang, `play-${lang}-destacada-1024x500.png`), `${slug}/feature-${lang}.webp`, 1024);
+  // El banner de Gloopy lo genera tools/banner-gloopy.js (sin ropa de temporada)
+  if (slug !== 'gloopy') add(path.join(base, lang, `play-${lang}-destacada-1024x500.png`), `${slug}/feature-${lang}.webp`, 1024);
   const dir = path.join(base, lang, 'telefono');
   if (!fs.existsSync(dir)) { console.warn('falta', dir); continue; }
   fs.readdirSync(dir).filter(f => f.endsWith('.png')).sort()

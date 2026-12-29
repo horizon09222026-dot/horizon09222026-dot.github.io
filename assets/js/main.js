@@ -1,4 +1,4 @@
-import { STRINGS, LANGS } from './i18n.js?v=5';
+import { STRINGS, LANGS } from './i18n.js?v=6';
 import { CONFIG } from './config.js?v=3';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -39,10 +39,6 @@ function applyI18n() {
   $('#langLabel').textContent = lang.toUpperCase();
   $('#langBtn').setAttribute('aria-label', `${t('lang.menu')}: ${LANGS.find(l => l.code === lang).name}`);
   $$('#langMenu [data-lang]').forEach(b => b.setAttribute('aria-checked', b.dataset.lang === lang));
-  if (lang === 'ja' && !$('#font-ja')) {
-    // Fuente japonesa de respaldo: solo se descarga si alguien ve la página en japonés
-    document.head.insertAdjacentHTML('beforeend', '<link id="font-ja" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&display=swap">');
-  }
   setupPatreon();
   renderFrom();
 }
@@ -64,9 +60,9 @@ const langNames = codes => {
 const playIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#FFCE00" d="M16.7 15.3 13.4 12l3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#FF3A44" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00F076" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg>`;
 
 function orderedApps() {
-  if (!fromId) return apps;
-  // Quien llega desde una app ve primero las otras
-  return [...apps.filter(a => a.id !== fromId), ...apps.filter(a => a.id === fromId)];
+  // Primero lo que ya se puede descargar; la app desde la que llega el visitante va al final
+  const rank = a => (a.id === fromId ? 2 : a.status === 'live' ? 0 : 1);
+  return [...apps].sort((a, b) => rank(a) - rank(b));
 }
 
 function renderApps() {
@@ -283,6 +279,7 @@ langMenu.addEventListener('click', e => {
 
 /* ---------------- Llegada desde una app (?from=gloopy) ---------------- */
 function renderFrom() {
+  $('#heroLive').hidden = fromId === 'mundo-chispa'; // ya la tiene
   const box = $('#fromBanner');
   const a = apps.find(x => x.id === fromId);
   if (!a) { box.hidden = true; return; }
@@ -345,7 +342,7 @@ fetch('data/supporters.json', { cache: 'no-cache' })
   .then(d => {
     const names = (d.supporters || []).filter(Boolean);
     $('#wallList').innerHTML = names.map(n => `<li>${esc(n)}</li>`).join('');
-    $('#wallEmpty').hidden = names.length > 0;
+    $('#wall').hidden = !names.length; // vacío no se muestra
   })
   .catch(() => {});
 
