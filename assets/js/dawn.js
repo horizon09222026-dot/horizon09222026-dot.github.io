@@ -44,8 +44,7 @@ void main(){
     c = mix(c, disc, smoothstep(px, -px, d-uR));
     // nubes bajas, finas
     float band = smoothstep(.03, .12, s)*smoothstep(.62, .2, s);
-    float n = fbm(vec2(p.x/360.+uT*.012, p.y/34.));
-    float cl = smoothstep(.54, .78, n)*band;
+    float cl = band > 0. ? smoothstep(.54, .78, fbm(vec2(p.x/360.+uT*.012, p.y/34.)))*band : 0.;
     c = mix(c, mix(uSky[3], vec3(1.), .25*(1.-uNight)), cl*(.10+.42*warm));
   } else {
     float d = clamp((p.y-uHy)/(H-uHy), 0., 1.);
@@ -108,12 +107,15 @@ export function initDawn() {
     const x1 = wide ? sx - R * 2.05 : W * .06, x2 = wide ? sx + R * 1.12 : W * .72;
     pulse.setAttribute('viewBox', `0 0 ${W} 80`); path.setAttribute('d', `M0 40${beat(x1)}${beat(x2)}L${W} 40`);
     pulse.style.setProperty('--len', path.getTotalLength());
-    if (gl) {
-      const dpr = Math.min(devicePixelRatio || 1, wide ? 1.5 : 2) * quality;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv._dpr = dpr;
-      gl.viewport(0, 0, cv.width, cv.height);
-    }
+    size();
     onScroll(); draw(performance.now());
+  }
+
+  function size() {
+    if (!gl) return;
+    const dpr = Math.min(devicePixelRatio || 1, W > 860 ? 1.5 : 2) * quality;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv._dpr = dpr;
+    gl.viewport(0, 0, cv.width, cv.height);
   }
 
   /* ---- WebGL ---- */
@@ -148,18 +150,26 @@ export function initDawn() {
     gl.uniform3fv(U.uBg, rgb(theme === 'dark' ? '#0B0B1E' : '#FFF8F3'));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  let raf = 0, t0 = 0, last = 0, slow = 0, frames = 0;
+  // Se adapta al equipo: primero baja la resolución del cielo; si ni así llega (sin tarjeta
+  // gráfica), el cielo queda quieto y nítido, y solo se redibuja al bajar la página.
+  let raf = 0, t0 = 0, last = 0, sum = 0, frames = 0, still = false, idle = 0;
+  function measure(dt) {
+    if (dt > 1500) return;                       // volvió de otra pestaña
+    sum += dt; frames++;
+    if (sum < 700 || frames < 3) return;
+    const avg = sum / frames; sum = frames = 0;
+    if (avg < 30) return;
+    if (quality <= .4) { if (avg > 45) { still = true; intro = 1; quality = 1; size(); } return; }
+    quality = Math.max(.4, avg > 80 ? .4 : quality * .7); size();
+  }
   function loop(now = performance.now()) {
     cancelAnimationFrame(raf);
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden) { last = 0; return; }
     if (!t0) t0 = now;
     if (intro < 1) intro = Math.min(1, (now - t0) / 2000);
-    draw(now);
-    // Si el equipo no llega a ~40 cuadros por segundo, se baja la resolución del cielo
-    if (last && now - last < 1000) { frames++; if (now - last > 25) slow++; }
-    last = now;
-    if (frames >= 40) { if (slow > 24 && quality > .4) { quality *= .7; layout(); } frames = slow = 0; }
-    if (!reduced) raf = requestAnimationFrame(loop);
+    if (last) measure(now - last);
+    last = now; draw(now);
+    if (!reduced && !still) raf = requestAnimationFrame(loop);
   }
 
   function onScroll() {
@@ -167,7 +177,10 @@ export function initDawn() {
     stage.style.setProperty('--p', p.toFixed(4));
     copy.style.opacity = (1 - ease((p - .3) / .5)).toFixed(3);
     copy.style.visibility = p > .82 ? 'hidden' : '';
-    if (reduced) draw(0);
+    if (still) {
+      if (quality === 1) { quality = .4; size(); }
+      draw(t0); clearTimeout(idle); idle = setTimeout(() => { quality = 1; size(); draw(t0); }, 180);
+    } else if (reduced) draw(0);
   }
 
   /* ---- Las tres palabras y sus personajes ---- */
