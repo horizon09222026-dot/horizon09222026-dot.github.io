@@ -1,11 +1,11 @@
-import { STRINGS, LANGS } from './i18n.js?v=6';
+import { STRINGS, LANGS } from './i18n.js?v=10';
 import { CONFIG } from './config.js?v=3';
-import { initDawn } from './dawn.js?v=9';
+import { initDawn } from './dawn.js?v=10';
+import { sceneBack, phoneHTML, setupPhones } from './scenes.js?v=10';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const store = {
   get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
@@ -52,7 +52,6 @@ const shotsFor = a => {
   const l = imgLang(a);
   return Array.from({ length: a.shots[l] || 0 }, (_, i) => `assets/img/apps/${a.id}/${l}-${i + 1}.webp`);
 };
-const featureFor = a => `assets/img/apps/${a.id}/feature-${imgLang(a)}.webp`;
 const langNames = codes => {
   let dn; try { dn = new Intl.DisplayNames([lang], { type: 'language' }); } catch {}
   const names = codes.map(c => dn?.of(c) || LANGS.find(l => l.code === c)?.name || c);
@@ -67,97 +66,34 @@ function orderedApps() {
 }
 
 function renderApps() {
-  const list = orderedApps();
-  $('#cards').innerHTML = list.map(a => {
+  $('#worlds').innerHTML = orderedApps().map(a => {
     const x = appText(a);
-    return `<a class="card reveal" href="#app-${a.id}" data-cat="${a.category}" style="--accent:${a.accent}">
-      <div class="card__banner"><img src="${featureFor(a)}" alt="" loading="lazy" width="1024" height="500"></div>
-      <div class="card__body">
-        <img class="card__icon" src="${a.icon}" alt="" width="56" height="56" loading="lazy">
-        <span class="card__kicker">${esc(x.kicker)}</span>
-        <h3>${esc(a.name)}</h3>
-        <p class="card__tag">${esc(x.tagline)}</p>
-        <span class="card__more">${t('card.more')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-      </div></a>`;
-  }).join('');
-
-  $('#spotlights').innerHTML = list.map(a => {
-    const x = appText(a);
-    const shots = shotsFor(a);
-    const playUrl = `https://play.google.com/store/apps/details?id=${a.playId}`;
     const cta = a.status === 'live'
-      ? `<a class="btn btn--store" href="${playUrl}" target="_blank" rel="noopener">${playIcon}<span><small>${t('app.getOn')}</small><b>Google Play</b></span></a>`
+      ? `<a class="btn btn--store" href="https://play.google.com/store/apps/details?id=${a.playId}" target="_blank" rel="noopener">${playIcon}<span><small>${t('app.getOn')}</small><b>Google Play</b></span></a>`
       : `<span class="btn btn--soon"><span class="pulse"></span>${t('app.soon')}</span>`;
-    return `<article class="spot" id="app-${a.id}" data-cat="${a.category}" style="--accent:${a.accent};--accent2:${a.accent2}">
-      <div class="spot__glow" aria-hidden="true"></div>
-      <div class="spot__copy reveal">
-        <div class="spot__head">
-          <img class="spot__icon" src="${a.icon}" alt="${esc(a.name)}" width="76" height="76" loading="lazy">
-          <div><span class="spot__kicker">${esc(x.kicker)}</span><h3>${esc(a.name)}</h3></div>
-        </div>
-        <p class="spot__tagline">${esc(x.tagline)}</p>
-        <p class="spot__desc">${esc(x.desc)}</p>
-        <ul class="spot__chips">${x.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-        <ul class="spot__features">${x.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        <div class="spot__actions">
-          ${cta}
-          <button class="btn btn--ghost" type="button" data-share-app="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>${t('app.share')}</button>
-        </div>
-        <div class="spot__meta">
-          <span>💰 ${esc(x.price)}</span><span>🌐 ${t('app.langs', a.langs.length)}</span>
-          ${a.privacy ? `<a href="${a.privacy}">🔒 ${t('app.privacy')}</a>` : ''}
-        </div>
-        ${a.langs.length > 1 && !a.langs.includes(lang) ? `<p class="spot__note">🌐 ${esc(t('app.availIn', langNames(a.langs)))}</p>` : ''}
-        ${x.note ? `<p class="spot__note">ℹ️ ${esc(x.note)}</p>` : ''}
+    return `<article class="world world--${a.id}" id="app-${a.id}" style="--accent:${a.accent};--accent2:${a.accent2}">
+      ${sceneBack(a.id)}
+      <div class="world__copy reveal">
+        <div class="world__head"><img src="${a.icon}" alt="" width="64" height="64" loading="lazy"><p class="world__kicker">${esc(x.kicker)}</p></div>
+        <h3>${esc(a.name)}</h3>
+        <p class="world__tagline">${esc(x.tagline)}</p>
+        <div class="world__actions">${cta}</div>
+        <div class="world__links">
+        <button class="world__link" type="button" data-shots="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="12" height="15" rx="2.5"/><path d="M8 3h10a2.5 2.5 0 0 1 2.5 2.5V17"/></svg>${t('app.shots')}</button>
+        <details class="world__more">
+          <summary>${t('app.details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>${esc(x.desc)}</p>
+          <ul>${x.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+          ${x.note ? `<p class="world__note">${esc(x.note)}</p>` : ''}
+          <button class="world__link" type="button" data-share-app="${a.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>${t('app.share')}</button>
+        </details></div>
+        <p class="world__meta">${/^\d/.test(x.chips[0]) ? `<span>${esc(x.chips[0])}</span>` : ''}<span>${esc(x.price)}</span><span>${a.langs.length > 1 && !a.langs.includes(lang) ? esc(t('app.availIn', langNames(a.langs))) : t('app.langs', a.langs.length)}</span>${a.privacy ? `<a href="${a.privacy}">${t('app.privacy')}</a>` : ''}</p>
       </div>
-      <div class="spot__media reveal" style="--d:.12s">
-        <div class="shots" tabindex="0" aria-label="${esc(a.name)}">
-          ${shots.map((src, i) => `<button class="shot" type="button" data-app="${a.id}" data-i="${i}" aria-label="${t('app.shot', i + 1, shots.length)}"><img src="${src}" alt="${esc(a.name)} – ${t('app.shot', i + 1, shots.length)}" loading="lazy" width="540" height="960"></button>`).join('')}
-        </div>
-        <div class="shots-ui">
-          <button class="icon-btn" type="button" data-step="-1" aria-label="${t('app.prev')}">‹</button>
-          <div class="dots">${shots.map((_, i) => `<button type="button" aria-label="${t('app.shot', i + 1, shots.length)}" data-dot="${i}"></button>`).join('')}</div>
-          <button class="icon-btn" type="button" data-step="1" aria-label="${t('app.next')}">›</button>
-        </div>
-      </div>
+      ${phoneHTML(a, imgLang(a), t, esc)}
     </article>`;
   }).join('');
-
-  applyFilter(currentFilter, false);
-  setupCarousels();
-  setupTilt();
+  setupPhones(t, reduced);
   observeReveals();
-}
-
-/* ---------------- Filtros ---------------- */
-let currentFilter = 'all';
-function applyFilter(f, animate = true) {
-  currentFilter = f;
-  $$('.chip').forEach(c => { const on = c.dataset.filter === f; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on); });
-  const run = () => $$('.card, .spot').forEach(el => el.classList.toggle('is-hidden', f !== 'all' && el.dataset.cat !== f));
-  if (animate && document.startViewTransition && !reduced) document.startViewTransition(run); else run();
-}
-$$('.chip').forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
-
-/* ---------------- Carruseles ---------------- */
-function setupCarousels() {
-  $$('.spot').forEach(spot => {
-    const track = $('.shots', spot), dots = $$('[data-dot]', spot);
-    const items = $$('.shot', track);
-    const current = () => {
-      const mid = track.scrollLeft + track.clientWidth / 2;
-      let best = 0, bd = Infinity;
-      items.forEach((it, i) => { const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-      return best;
-    };
-    const go = i => { const it = items[Math.max(0, Math.min(items.length - 1, i))]; track.scrollTo({ left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); };
-    const sync = () => { const c = current(); dots.forEach((d, i) => d.classList.toggle('is-active', i === c)); };
-    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-    $$('[data-step]', spot).forEach(b => b.addEventListener('click', () => go(current() + Number(b.dataset.step))));
-    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
-    sync();
-  });
 }
 
 /* ---------------- Visor de capturas ---------------- */
@@ -171,11 +107,11 @@ function showLb(i) {
   lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
 }
 document.addEventListener('click', e => {
-  const shot = e.target.closest('.shot');
+  const shot = e.target.closest('[data-shots]');
   if (shot) {
-    const a = apps.find(x => x.id === shot.dataset.app);
+    const a = apps.find(x => x.id === shot.dataset.shots);
     lbList = shotsFor(a); lbName = a.name;
-    showLb(Number(shot.dataset.i));
+    showLb(0);
     lb.showModal();
   }
 });
@@ -317,18 +253,6 @@ $('#copyMail').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(CONFIG.EMAIL); toast(t('contact.copied')); } catch { prompt('', CONFIG.EMAIL); }
 });
 
-/* ---------------- Efectos de puntero (solo mouse) ---------------- */
-function setupTilt() {
-  if (!finePointer || reduced) return;
-  $$('.card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', `${px * 100}%`); card.style.setProperty('--my', `${py * 100}%`);
-      card.style.transform = `perspective(900px) rotateX(${(.5 - py) * 6}deg) rotateY(${(px - .5) * 8}deg) translateY(-4px)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  });
-}
 /* ---------------- Muro de Supporters (data/supporters.json) ---------------- */
 fetch('data/supporters.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : { supporters: [] })
@@ -354,4 +278,4 @@ fetch('data/apps.json', { cache: 'no-cache' })
     // Enlace directo a una app (#app-gloopy) una vez dibujada
     if (location.hash.startsWith('#app-')) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   })
-  .catch(() => { $('#spotlights').innerHTML = `<p class="spot__note">${t('error.load')}</p>`; });
+  .catch(() => { $('#worlds').innerHTML = `<p class="world__note">${t('error.load')}</p>`; });
