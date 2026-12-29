@@ -140,7 +140,7 @@ export function initDawn() {
   function draw(now) {
     if (!gl || !W) return;
     const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', q = ease(p);
-    const rise = mix(mix(-1.05, .22, 1 - Math.pow(1 - intro, 3)), 1.5, q);
+    const rise = mix(mix(-1.05, .22, 1 - Math.pow(1 - intro, 3)), Math.min(1.5, Math.max(1.06, (hy - 92) / R - 1)), q);   // sin meterse bajo el menú
     gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uDpr, cv._dpr);
     gl.uniform1f(U.uT, reduced ? 4 : (now / 1000) % 3600); gl.uniform1f(U.uHy, hy); gl.uniform1f(U.uR, R);
     gl.uniform1f(U.uP, q); gl.uniform1f(U.uNight, theme === 'dark' ? 1 : 0); gl.uniform2f(U.uSun, sx, hy - R * rise);
@@ -153,13 +153,16 @@ export function initDawn() {
   // Se adapta al equipo: primero baja la resolución del cielo; si ni así llega (sin tarjeta
   // gráfica), el cielo queda quieto y nítido, y solo se redibuja al bajar la página.
   let raf = 0, t0 = 0, last = 0, sum = 0, frames = 0, still = false, idle = 0;
+  function goStill() { still = true; intro = 1; quality = 1; size(); document.documentElement.classList.add('lite'); }
+  // Sin tarjeta gráfica el navegador lo avisa: se entra directo al modo liviano
+  if (!reduced && !document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true })) goStill();
   function measure(dt) {
     if (dt > 1500) return;                       // volvió de otra pestaña
     sum += dt; frames++;
     if (sum < 700 || frames < 3) return;
     const avg = sum / frames; sum = frames = 0;
     if (avg < 30) return;
-    if (quality <= .4) { if (avg > 45) { still = true; intro = 1; quality = 1; size(); } return; }
+    if (quality <= .4) { if (avg > 45) goStill(); return; }
     quality = Math.max(.4, avg > 80 ? .4 : quality * .7); size();
   }
   function loop(now = performance.now()) {
@@ -193,7 +196,7 @@ export function initDawn() {
     replay([gloopy, chispi, pulse][i], 'is-acting');
     look(i === 1 ? chispi : null);
   }
-  function schedule(ms) { clearTimeout(timer); if (!reduced) timer = setTimeout(() => { if (visible && !document.hidden && p < .5) perform((act + 1) % 3); schedule(3400); }, ms); }
+  function schedule(ms) { clearTimeout(timer); if (!reduced) timer = setTimeout(() => { if (visible && !still && !document.hidden && p < .5) perform((act + 1) % 3); schedule(3400); }, ms); }
   copy.addEventListener('pointerover', e => { const i = words().indexOf(e.target.closest('.grad')); if (i >= 0 && (i !== act || e.pointerType === 'mouse')) { perform(i); schedule(4200); } });
   gloopy.addEventListener('click', () => { perform(0); schedule(4200); });
   chispi.addEventListener('click', () => { perform(1); schedule(4200); });

@@ -204,13 +204,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .dawn__copy { max-width: 720px; transform: translateY(calc(var(--p, 0) * -90px)); }
 .dawn__copy > * { pointer-events: auto; }
 .dawn__eyebrow { margin: 0 0 16px; font-weight: 600; font-size: clamp(15px, 1.2vw, 17px); color: var(--ink-2); }
-.dawn__title { font-size: clamp(43px, 7.1vw, 100px); font-weight: 800; letter-spacing: -.04em; line-height: .97; margin: 0 0 24px; color: var(--ink); text-wrap: balance; }
+.dawn__title { font-size: clamp(43px, min(7.1vw, 11.5svh), 100px); font-weight: 800; letter-spacing: -.04em; line-height: .97; margin: 0 0 24px; color: var(--ink); text-wrap: balance; }
 .dawn__title .grad {
   color: inherit; animation: none; padding: 0; margin: 0; cursor: default;
   background: linear-gradient(var(--w), var(--w)) 0 91% / 0% .13em no-repeat; -webkit-background-clip: border-box; background-clip: border-box;
   transition: background-size .7s var(--ease);
 }
-:is(html:lang(fr), html:lang(it), html:lang(ja)) .dawn__title { font-size: clamp(38px, 5.5vw, 78px); }
+:is(html:lang(fr), html:lang(it), html:lang(ja)) .dawn__title { font-size: clamp(38px, min(5.5vw, 9.6svh), 78px); }
 .dawn__title .grad:nth-of-type(1) { --w: #FF6FA8; }
 .dawn__title .grad:nth-of-type(2) { --w: #FFC21F; }
 .dawn__title .grad:nth-of-type(3) { --w: #19C9B5; }
@@ -255,6 +255,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @keyframes d-spin { 0% { transform: none; } 45% { transform: scale(1.28) rotate(200deg); } 100% { transform: scale(1) rotate(360deg); } }
 @keyframes d-spark { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.3) rotate(90deg); } }
 @keyframes d-pulse { 0% { opacity: 1; stroke-dasharray: 1 99999; } 12% { stroke-dasharray: 260 99999; stroke-dashoffset: 0; } 100% { opacity: 1; stroke-dasharray: 260 99999; stroke-dashoffset: calc(var(--len) * -1); } }
+
+/* Modo liviano (equipos sin tarjeta gráfica): nada se mueve solo; los personajes actúan al tocarlos */
+.lite *, .lite *::before, .lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.lite :not(.is-acting, .is-acting *), .lite *::before, .lite *::after { animation: none !important; }
+.lite .dawn__stage * { filter: none !important; }
+.lite .nav.is-scrolled { background: var(--bg); }
 
 @media (max-width: 860px) {
   .dawn__wrap { padding-top: calc(var(--nav-h) + env(safe-area-inset-top) + 22px); text-align: center; }

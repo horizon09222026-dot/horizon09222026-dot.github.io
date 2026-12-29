@@ -1,6 +1,6 @@
 import { STRINGS, LANGS } from './i18n.js?v=6';
 import { CONFIG } from './config.js?v=3';
-import { initDawn } from './dawn.js?v=7';
+import { initDawn } from './dawn.js?v=9';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
