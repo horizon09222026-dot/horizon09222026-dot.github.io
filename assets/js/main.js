@@ -1,5 +1,6 @@
 import { STRINGS, LANGS } from './i18n.js?v=6';
 import { CONFIG } from './config.js?v=3';
+import { initDawn } from './dawn.js?v=7';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -328,14 +329,6 @@ function setupTilt() {
     card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 }
-if (finePointer && !reduced) {
-  const orbit = $('.orbit');
-  $('.hero').addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    orbit.style.setProperty('--rx', `${x * 14}deg`); orbit.style.setProperty('--ry', `${-y * 14}deg`);
-  });
-}
-
 /* ---------------- Muro de Supporters (data/supporters.json) ---------------- */
 fetch('data/supporters.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : { supporters: [] })
@@ -349,6 +342,7 @@ fetch('data/supporters.json', { cache: 'no-cache' })
 /* ---------------- Inicio ---------------- */
 $('#year').textContent = new Date().getFullYear();
 applyI18n();
+initDawn();
 observeReveals();
 
 fetch('data/apps.json', { cache: 'no-cache' })

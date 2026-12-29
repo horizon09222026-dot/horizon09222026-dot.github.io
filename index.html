@@ -21,7 +21,7 @@
 
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<link rel="stylesheet" href="assets/css/styles.css?v=7">
 
 <script>
   // Tema antes de pintar (evita parpadeo)
@@ -43,7 +43,7 @@
   "email": "horizon09222026@gmail.com"
 }
 </script>
-<script type="module" src="assets/js/main.js?v=6"></script>
+<script type="module" src="assets/js/main.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -86,38 +86,42 @@
 </header>
 
 <main id="main">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="wrap hero__inner">
-      <div class="hero__copy">
-        <div class="from-banner" id="fromBanner" hidden></div>
-        <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">Estudio independiente de apps</span></p>
-        <h1 class="hero__title reveal" data-i18n-html="hero.title">Apps para <span class="grad">jugar</span>, <span class="grad">aprender</span> y <span class="grad">cuidarte</span>.</h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">Creamos apps sencillas, bonitas y respetuosas con tu privacidad: sin registros, sin conexión y pensadas para toda la familia.</p>
-        <div class="hero__ctas reveal">
+  <!-- PORTADA: amanecer (assets/js/dawn.js) -->
+  <section class="dawn" id="dawn">
+    <div class="dawn__stage">
+      <canvas class="dawn__sky" id="dawnSky" aria-hidden="true"></canvas>
+      <svg class="dawn__pulse" id="dPulse" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <div class="dawn__chispi" id="dChispi" aria-hidden="true">
+        <svg viewBox="-9 -9 118 118"><polygon points="50.0,8.0 65.9,32.2 93.7,39.8 75.7,62.3 77.0,91.2 50.0,81.0 23.0,91.2 24.3,62.3 6.3,39.8 34.1,32.2" fill="#ffd23f" stroke="#ffb400" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="52" r="5" fill="#2b2350"/><circle cx="60" cy="52" r="5" fill="#2b2350"/><circle cx="41.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.6" fill="#fff"/><path d="M42 63 Q50 72 58 63" fill="none" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="62" r="4.5" fill="#ff8fb0" opacity=".6"/><circle cx="68" cy="62" r="4.5" fill="#ff8fb0" opacity=".6"/></svg>
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="dawn__gloopy" id="dGloopy" aria-hidden="true">
+        <svg viewBox="-40 -20 200 176">
+          <defs><linearGradient id="dWet" x1="0" y1="104" x2="0" y2="152" gradientUnits="userSpaceOnUse"><stop offset=".45" stop-color="#fff"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="dDip" maskUnits="userSpaceOnUse" x="-40" y="-20" width="200" height="180"><rect x="-40" y="-20" width="200" height="180" fill="url(#dWet)"/></mask></defs>
+          <g class="g-wave"><ellipse cx="60" cy="136" rx="92" ry="9"/><ellipse cx="60" cy="136" rx="92" ry="9"/></g>
+          <g mask="url(#dDip)"><g transform="translate(-26 104)"><rect y="7" width="40" height="38" rx="10" fill="#2f6fd0"/><rect width="40" height="38" rx="10" fill="#4b97ff"/><rect x="7" y="6" width="17" height="5" rx="2.5" fill="#fff" opacity=".5"/></g><g transform="translate(17 104)"><rect y="7" width="40" height="38" rx="10" fill="#d9a400"/><rect width="40" height="38" rx="10" fill="#ffd23f"/><rect x="7" y="6" width="17" height="5" rx="2.5" fill="#fff" opacity=".5"/></g><g transform="translate(60 104)"><rect y="7" width="40" height="38" rx="10" fill="#3fa53a"/><rect width="40" height="38" rx="10" fill="#62d856"/><rect x="7" y="6" width="17" height="5" rx="2.5" fill="#fff" opacity=".5"/></g><g transform="translate(103 104)"><rect y="7" width="40" height="38" rx="10" fill="#159c90"/><rect width="40" height="38" rx="10" fill="#25d0c0"/><rect x="7" y="6" width="17" height="5" rx="2.5" fill="#fff" opacity=".5"/></g></g>
+          <g class="g-body">
+            <rect x="16" y="22" width="88" height="84" rx="26" fill="#c93f7e"/><rect x="16" y="16" width="88" height="82" rx="26" fill="#ff6fa8"/>
+            <rect x="30" y="25" width="36" height="9" rx="4.5" fill="#fff" opacity=".5"/>
+            <ellipse cx="31" cy="73" rx="6" ry="4" fill="#fff" opacity=".28"/><ellipse cx="89" cy="73" rx="6" ry="4" fill="#fff" opacity=".28"/>
+            <g class="g-eyes"><circle cx="44" cy="56" r="11" fill="#fff"/><circle cx="76" cy="56" r="11" fill="#fff"/><g id="dPupils"><circle cx="44" cy="56" r="6.2" fill="#2a1240"/><circle cx="76" cy="56" r="6.2" fill="#2a1240"/><circle cx="46" cy="53.6" r="2" fill="#fff"/><circle cx="78" cy="53.6" r="2" fill="#fff"/></g></g>
+            <path d="M50 74q10 9 20 0" fill="none" stroke="#2a1240" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap dawn__wrap">
+        <div class="dawn__copy">
+          <div class="from-banner" id="fromBanner" hidden></div>
+          <p class="dawn__eyebrow" data-i18n="hero.eyebrow">Estudio independiente de apps</p>
+          <h1 class="dawn__title" data-i18n-html="hero.title">Apps para <span class="grad">jugar</span>, <span class="grad">aprender</span> y <span class="grad">cuidarte</span>.</h1>
+          <p class="dawn__lead" data-i18n="hero.lead">Creamos apps sencillas, bonitas y respetuosas con tu privacidad: sin registros, sin conexión y pensadas para toda la familia.</p>
+          <div class="hero__ctas">
           <a class="btn btn--primary" href="#apps"><span data-i18n="hero.cta1">Descubre las apps</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--store" id="heroLive" href="https://play.google.com/store/apps/details?id=com.horizondevelopment.mundochispa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D7FE" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2z"/><path fill="#FFCE00" d="M16.7 15.3 13.4 12l3.3-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#FF3A44" d="M16.7 15.3 13.4 12l-9.8 9.8c.4.2.9.2 1.4-.1z"/><path fill="#00F076" d="M16.7 8.7 5 2.3c-.5-.3-1-.3-1.4-.1l9.8 9.8z"/></svg><span><small>Mundo Chispa · <span data-i18n="app.getOn">Disponible en</span></small><b>Google Play</b></span></a>
-        </div>
-        <ul class="hero__trust reveal">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span data-i18n="hero.t1">Sin cuentas</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span data-i18n="hero.t2">Funcionan sin internet</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#check"/></svg><span data-i18n="hero.t3">Varios idiomas</span></li>
-        </ul>
-      </div>
-      <div class="hero__art" aria-hidden="true">
-        <div class="orbit">
-          <div class="ring r1"></div><div class="ring r2"></div>
-          <div class="sun"></div>
-          <a class="float-icon fi-1" href="#app-gloopy" tabindex="-1"><img src="assets/img/apps/gloopy/icon.webp" alt="" width="128" height="128"></a>
-          <a class="float-icon fi-2" href="#app-mundo-chispa" tabindex="-1"><img src="assets/img/apps/mundo-chispa/icon.webp" alt="" width="128" height="128"></a>
-          <a class="float-icon fi-3" href="#app-glucodiario" tabindex="-1"><img src="assets/img/apps/glucodiario/icon.webp" alt="" width="128" height="128"></a>
-          <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+          </div>
         </div>
       </div>
     </div>
-    <a class="scroll-cue" href="#apps" aria-label="Bajar"><span></span></a>
   </section>
 
   <!-- STATS -->
