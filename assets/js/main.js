@@ -1,7 +1,7 @@
-import { STRINGS, LANGS } from './i18n.js?v=10';
+import { STRINGS, LANGS } from './i18n.js?v=11';
 import { CONFIG } from './config.js?v=3';
-import { initDawn } from './dawn.js?v=10';
-import { sceneBack, phoneHTML, setupPhones } from './scenes.js?v=10';
+import { initDawn } from './dawn.js?v=11';
+import { sceneBack, phoneHTML, setupPhones } from './scenes.js?v=11';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

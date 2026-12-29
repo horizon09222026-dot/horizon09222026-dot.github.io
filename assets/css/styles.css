@@ -297,6 +297,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   position: relative; isolation: isolate; overflow: hidden; border-radius: clamp(28px, 4vw, 48px); scroll-margin-top: calc(var(--nav-h) + 14px);
   display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(20px, 4vw, 64px); padding: 0 clamp(24px, 5.4vw, 72px); min-height: 640px; color: var(--text);
 }
+.world--glucodiario .phone { margin-top: 40px; }
 .world__back, .world__back > * { position: absolute; }
 .world__back { inset: 0; z-index: -1; }
 .world__back svg { stroke: none; display: block; overflow: visible; }
@@ -346,8 +347,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .ecg__bg { stroke: rgba(15,118,110,.16); }
 .ecg__fg { stroke: #0F9D8C; stroke-dasharray: 14 200; stroke-dashoffset: 14; animation: w-pulse 5.5s linear infinite; }
 
-/* Teléfono: asoma desde abajo, como en un póster */
-.phone { position: relative; align-self: end; justify-self: center; width: min(100%, 296px); margin-top: 104px; margin-bottom: -34px; }
+/* Teléfono: siempre entero, para que se vea toda la pantalla del juego */
+.phone { position: relative; align-self: center; justify-self: center; width: min(100%, 280px); margin: 116px 0 40px; }
 .phone__screen { position: relative; aspect-ratio: var(--ph); overflow: hidden; border-radius: 40px; background: #0d0a20; border: 9px solid #17122e; box-shadow: 0 0 0 1.5px rgba(255,255,255,.22), 0 40px 70px -24px rgba(20,8,60,.6); transform: translateZ(0); }
 .phone__screen > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .phone__screen video { opacity: 0; transition: opacity .45s; }
@@ -359,10 +360,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .phone__play { position: absolute; right: -14px; bottom: 64px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #fff; color: #17122e; box-shadow: 0 8px 20px -6px rgba(0,0,0,.45); cursor: pointer; transition: transform .25s var(--spring); }
 .phone__play svg { width: 20px; height: 20px; }
 .phone__play:hover { transform: scale(1.08); }
-.friend { position: absolute; z-index: 2; bottom: calc(100% - 9px); left: 15%; width: 38%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+.friend { position: absolute; z-index: 2; bottom: calc(100% + 1px); left: 15%; width: 38%; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
 .friend svg { display: block; width: 100%; stroke: none; overflow: visible; }
 .friend:hover, .friend.is-acting { animation: w-hop .9s; }
-.world--mundo-chispa .friend { left: 52%; width: 42%; bottom: calc(100% - 17px); }
+.world--mundo-chispa .friend { left: 50%; width: 40%; }
 .w-eyes { transform-box: fill-box; transform-origin: center; animation: d-blink 4.6s infinite; }
 @keyframes w-drift { to { transform: translateX(46px); } }
 @keyframes w-fall { 0% { transform: translateY(-220px); } 100% { transform: translateY(760px); } }
@@ -377,10 +378,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .world__head { margin-bottom: 12px; } .world__head img { width: 46px; height: 46px; border-radius: 13px; }
   .world__tagline { margin-bottom: 16px; }
   .world__links { margin-top: 6px; } .world__meta { margin-top: 2px; }
-  .phone { width: 212px; margin-top: 78px; margin-bottom: -84px; }
-  .world--glucodiario .phone { margin-top: 28px; }
+  .phone { width: 212px; margin: 92px 0 30px; }
+  .world--glucodiario .phone { margin-top: 24px; }
   .phone__screen { border-radius: 30px; border-width: 7px; }
-  .phone__play { bottom: 104px; right: -62px; }
+  .phone__play { bottom: 8px; right: -62px; }
   .rainbow { width: 120%; right: -10%; bottom: 40px; } .hills { height: 100px; } .pile { height: 104px; }
   .c1 { left: auto; right: 4%; width: 96px; top: 26px; } .c2 { right: auto; left: 2%; width: 88px; top: auto; bottom: 250px; }
   .world__back .fall { display: none; } /* taparían el texto */
