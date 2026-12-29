@@ -10,7 +10,7 @@ const OUT = path.resolve(__dirname, '..', 'assets', 'img', 'apps');
 const PORT = 9341;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const GL = path.join(DESK, 'Glucemia', 'version para tienda', 'ficha-play', 'graficos', 'para-subir');
+const GL = process.env.GLUCO_GRAFICOS || path.join(DESK, 'GlucoDiario-Personal', 'ficha-play', 'graficos', 'para-subir');
 const MC = path.join(DESK, 'MundoChispa', 'tienda', 'graficos', 'para-subir');
 const GB = path.join(DESK, 'Juego', 'store', 'graficos', 'para-subir');
 
@@ -37,6 +37,9 @@ for (const [base, slug, langs] of APPS) for (const lang of langs) {
   fs.readdirSync(dir).filter(f => f.endsWith('.png')).sort()
     .forEach((f, i) => add(path.join(dir, f), `${slug}/${lang}-${i + 1}.webp`, 540));
 }
+
+// Con un argumento se procesa solo esa app: node tools/optimizar-imagenes.js glucodiario
+if (process.argv[2]) JOBS.splice(0, JOBS.length, ...JOBS.filter(j => j[1].startsWith(process.argv[2] + '/')));
 
 async function main() {
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'hd-img-'));

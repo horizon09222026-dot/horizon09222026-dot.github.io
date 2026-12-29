@@ -1,7 +1,7 @@
-import { STRINGS, LANGS } from './i18n.js?v=11';
+import { STRINGS, LANGS } from './i18n.js?v=12';
 import { CONFIG } from './config.js?v=3';
-import { initDawn } from './dawn.js?v=11';
-import { sceneBack, phoneHTML, setupPhones } from './scenes.js?v=11';
+import { initDawn } from './dawn.js?v=12';
+import { sceneBack, phoneHTML, setupPhones } from './scenes.js?v=12';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -247,7 +247,7 @@ $('#shareBtn').addEventListener('click', () => share(CONFIG.SITE_URL, t('share.t
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-share-app]'); if (!b) return;
   const a = apps.find(x => x.id === b.dataset.shareApp);
-  share(`${CONFIG.SITE_URL}#app-${a.id}`, a.name, `${a.name}: ${appText(a).tagline}`);
+  share(`${CONFIG.SITE_URL}ver/${a.id}/${lang}/`, a.name, `${a.name}: ${appText(a).tagline}`);
 });
 $('#copyMail').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(CONFIG.EMAIL); toast(t('contact.copied')); } catch { prompt('', CONFIG.EMAIL); }
