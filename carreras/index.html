@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Te retaron a una carrera</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101828">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Me ganas esta carrera?">
+<meta property="og:description" content="Misma pista, mismas mejoras. Corre contra mi fantasma.">
+<meta property="og:url" content="https://horizon09222026-dot.github.io/carreras/">
+<meta property="og:image" content="https://horizon09222026-dot.github.io/carreras/reto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Página del reto por link. Abre el juego con un intent de Android. El reto viaja después de "#", así que no llega a ningún servidor. -->
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px 16px;color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#101828}
+main{width:100%;max-width:420px;border-radius:22px;overflow:hidden;background:#1a2438;text-align:center}
+img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#26344f}
+.body{padding:20px 20px 24px}
+h1{margin:0;font-size:25px;line-height:1.2}
+#time{font-size:60px;font-weight:800;line-height:1.1;margin:10px 0 0;color:#8ff5ff;font-variant-numeric:tabular-nums}
+#info{margin:0 0 18px;color:#d3daea}
+a,button{display:block;width:100%;min-height:54px;padding:14px;border:0;border-radius:14px;font:700 18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;text-decoration:none;cursor:pointer}
+a{background:#c2470a}
+button{margin-top:10px;background:#33415c;font-size:16px}
+a:focus-visible,button:focus-visible{outline:3px solid #8ff5ff;outline-offset:3px}
+.note{margin:16px 0 0;font-size:15px;color:#c3cbda}
+#missing{margin:0 0 16px;padding:12px;border-radius:12px;background:#4a2a12;color:#ffe3c9;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <img src="reto.jpg" width="1200" height="630" alt="">
+  <div class="body">
+    <h1 id="title"></h1>
+    <div id="time"></div>
+    <p id="info"></p>
+    <p id="missing" hidden></p>
+    <a id="open" href="#"></a>
+    <button id="copy" type="button"></button>
+    <p class="note" id="hint"></p>
+  </div>
+</main>
+<script>
+(function () {
+  var T = {
+    es: { title: 'Te retaron a una carrera', bike: 'Tiempo a vencer, en bici', car: 'Tiempo a vencer, en carro', open: 'Aceptar el reto', copy: 'Copiar el reto', copied: 'Copiado', hint: 'Misma pista y mismas mejoras, contra el fantasma de tu amigo. Si el juego no se abre, copia el reto y pégalo en “Reto de un amigo”, en el menú.', missing: 'No encontramos el juego en este teléfono. Todavía está en pruebas y no se descarga de Google Play.', bad: 'Este link está incompleto', badInfo: 'Pide a tu amigo que lo mande otra vez.', pc: 'Abre este link en un teléfono Android que tenga el juego.' },
+    en: { title: 'You have been challenged to a race', bike: 'Time to beat, by bike', car: 'Time to beat, by car', open: 'Accept the challenge', copy: 'Copy the challenge', copied: 'Copied', hint: 'Same track and same upgrades, against your friend’s ghost. If the game does not open, copy the challenge and paste it in “Friend challenge”, in the menu.', missing: 'We could not find the game on this phone. It is still in testing and is not on Google Play yet.', bad: 'This link is incomplete', badInfo: 'Ask your friend to send it again.', pc: 'Open this link on an Android phone that has the game.' }
+  };
+  var lang = /^es/i.test(navigator.language || 'es') ? 'es' : 'en', L = T[lang], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  function draw() {
+    // Solo se acepta la forma exacta de un código y se escribe con textContent: el link nunca se interpreta como HTML.
+    var m = /^#r=(1\.[0-9a-z]{1,4}\.([cb])\.[\w-]{1,20}\.([0-9a-z]{1,6})\.[\w-]{1,1500}\.[\w-]{2})$/.exec(location.hash), android = /Android/i.test(navigator.userAgent);
+    $('title').textContent = document.title = m ? L.title : L.bad;
+    $('time').hidden = $('open').hidden = $('copy').hidden = $('hint').hidden = !m;
+    if (!m) { $('info').textContent = L.badInfo; return; }
+    var s = parseInt(m[3], 36) / 100, page = location.origin + location.pathname;
+    $('time').textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60).toFixed(2)).slice(-5);
+    $('info').textContent = m[2] === 'b' ? L.bike : L.car;
+    $('open').textContent = L.open; $('copy').textContent = L.copy;
+    $('open').hidden = !android; $('hint').textContent = android ? L.hint : L.pc;
+    $('missing').textContent = L.missing; $('missing').hidden = !/[?&]sinjuego/.test(location.search);
+    $('open').href = 'intent://reto?r=' + m[1] + '#Intent;scheme=carreras;package=com.prototipo.carreras;S.browser_fallback_url=' + encodeURIComponent(page + '?sinjuego#r=' + m[1]) + ';end';
+    $('copy').onclick = function () {
+      var link = page + '#r=' + m[1], done = function () { $('copy').textContent = L.copied; };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt('', link); }); else prompt('', link);
+    };
+  }
+  addEventListener('hashchange', draw); draw();
+})();
+</script>
+</body>
+</html>
