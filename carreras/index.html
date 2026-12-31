@@ -56,7 +56,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8ff5ff;outline-offset:3p
   document.documentElement.lang = lang;
   function draw() {
     // Solo se acepta la forma exacta de un código y se escribe con textContent: el link nunca se interpreta como HTML.
-    var m = /^#r=(1\.[0-9a-z]{1,4}\.([cb])\.[\w-]{1,20}\.([0-9a-z]{1,6})\.[\w-]{1,1500}\.[\w-]{2})$/.exec(location.hash), android = /Android/i.test(navigator.userAgent);
+    var m = /^#r=(1\.[0-9a-z]{1,4}\.([cbm])\.[\w-]{1,20}\.([0-9a-z]{1,6})\.[\w-]{1,1500}\.[\w-]{2})$/.exec(location.hash), android = /Android/i.test(navigator.userAgent);
     $('title').textContent = document.title = m ? L.title : L.bad;
     $('time').hidden = $('open').hidden = $('copy').hidden = $('hint').hidden = !m;
     if (!m) { $('info').textContent = L.badInfo; return; }
