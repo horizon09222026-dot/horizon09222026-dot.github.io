@@ -66,7 +66,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8ff5ff;outline-offset:3p
     $('open').textContent = L.open; $('copy').textContent = L.copy;
     $('open').hidden = !android; $('hint').textContent = android ? L.hint : L.pc;
     $('missing').textContent = L.missing; $('missing').hidden = !/[?&]sinjuego/.test(location.search);
-    $('open').href = 'intent://reto?r=' + m[1] + '#Intent;scheme=carreras;package=com.prototipo.carreras;S.browser_fallback_url=' + encodeURIComponent(page + '?sinjuego#r=' + m[1]) + ';end';
+    $('open').href = 'intent://reto?r=' + m[1] + '#Intent;scheme=carreras;package=com.horizondevelopment.furywheels;S.browser_fallback_url=' + encodeURIComponent(page + '?sinjuego#r=' + m[1]) + ';end';
     $('copy').onclick = function () {
       var link = page + '#r=' + m[1], done = function () { $('copy').textContent = L.copied; };
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt('', link); }); else prompt('', link);
